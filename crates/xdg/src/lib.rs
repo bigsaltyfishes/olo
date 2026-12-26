@@ -543,9 +543,9 @@ pub fn exec_self(cmd: &std::process::Command) -> std::io::Error {
     // SAFETY: both arrays end in a null pointer and their C strings
     // stay alive until exec returns or replaces this process.
     unsafe {
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", target_os = "akarin"))]
         libc::execvpe(args[0], args.as_ptr(), vars.as_ptr());
-        #[cfg(not(target_os = "linux"))]
+        #[cfg(not(any(target_os = "linux", target_os = "akarin")))]
         libc::execve(args[0], args.as_ptr(), vars.as_ptr());
     }
     std::io::Error::last_os_error()

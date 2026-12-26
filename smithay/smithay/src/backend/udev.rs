@@ -83,7 +83,16 @@ impl fmt::Debug for UdevBackend {
 
 impl AsFd for UdevBackend {
     fn as_fd(&self) -> BorrowedFd<'_> {
-        self.monitor.as_fd()
+        #[cfg(target_os = "linux")]
+        {
+            self.monitor.as_fd()
+        }
+        #[cfg(not(target_os = "linux"))]
+        {
+            use std::os::fd::AsRawFd;
+            // SAFETY: `self.monitor` owns the raw fd for the lifetime of `&self`.
+            unsafe { BorrowedFd::borrow_raw(self.monitor.as_raw_fd()) }
+        }
     }
 }
 

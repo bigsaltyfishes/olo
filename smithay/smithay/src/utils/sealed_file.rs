@@ -26,7 +26,7 @@ impl SealedFile {
     }
 
     /// Create a `[SealedFile]` with the given binary data.
-    #[cfg(any(target_os = "linux", target_os = "freebsd", target_os = "android"))]
+    #[cfg(any(target_os = "linux", target_os = "freebsd", target_os = "android", target_os = "akarin"))]
     pub fn with_data(name: &CStr, data: &[u8]) -> Result<Self, std::io::Error> {
         use rustix::fs::{MemfdFlags, SealFlags};
         use std::io::Seek;
@@ -51,7 +51,7 @@ impl SealedFile {
     }
 
     /// Create a `[SealedFile]` with the given binary data.
-    #[cfg(not(any(target_os = "linux", target_os = "freebsd", target_os = "android")))]
+    #[cfg(not(any(target_os = "linux", target_os = "freebsd", target_os = "android", target_os = "akarin")))]
     pub fn with_data(name: &CStr, data: &[u8]) -> Result<Self, std::io::Error> {
         use rand::{Rng, distr::Alphanumeric};
         use rustix::{

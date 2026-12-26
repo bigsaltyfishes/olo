@@ -170,26 +170,26 @@ features = [
 ]
 default-features = false
 
-[target.'cfg(any(vulkan, windows, target_os = "linux", target_os = "android", target_os = "freebsd"))'.dependencies.ash]
+[target.'cfg(any(vulkan, windows, target_os = "linux", target_os = "android", target_os = "freebsd", target_os = "akarin"))'.dependencies.ash]
 version = "0.38"
 
-[target.'cfg(any(vulkan, windows, target_os = "linux", target_os = "android", target_os = "freebsd"))'.dependencies.ash-window]
+[target.'cfg(any(vulkan, windows, target_os = "linux", target_os = "android", target_os = "freebsd", target_os = "akarin"))'.dependencies.ash-window]
 version = "0.13"
 
-[target.'cfg(any(vulkan, windows, target_os = "linux", target_os = "android", target_os = "freebsd"))'.dependencies.gpu-alloc]
+[target.'cfg(any(vulkan, windows, target_os = "linux", target_os = "android", target_os = "freebsd", target_os = "akarin"))'.dependencies.gpu-alloc]
 version = "0.6"
 
-[target.'cfg(any(vulkan, windows, target_os = "linux", target_os = "android", target_os = "freebsd"))'.dependencies.gpu-alloc-ash]
+[target.'cfg(any(vulkan, windows, target_os = "linux", target_os = "android", target_os = "freebsd", target_os = "akarin"))'.dependencies.gpu-alloc-ash]
 version = "0.7"
 
-[target.'cfg(any(vulkan, windows, target_os = "linux", target_os = "android", target_os = "freebsd"))'.dependencies.naga]
+[target.'cfg(any(vulkan, windows, target_os = "linux", target_os = "android", target_os = "freebsd", target_os = "akarin"))'.dependencies.naga]
 version = "25.0"
 features = [
     "wgsl-in",
     "spv-out",
 ]
 
-[target.'cfg(any(vulkan, windows, target_os = "linux", target_os = "android", target_os = "freebsd"))'.dependencies.slab]
+[target.'cfg(any(vulkan, windows, target_os = "linux", target_os = "android", target_os = "freebsd", target_os = "akarin"))'.dependencies.slab]
 version = "0.4"
 
 # (Olo: a Vulkan driver loaded here and handed to the loader,

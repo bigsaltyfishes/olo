@@ -154,7 +154,11 @@ fn library() -> Result<&'static Library, String> {
     LIBRARY
         .get_or_init(|| {
             // SAFETY: a NUL-terminated name; the handle is kept for good.
-            let handle = unsafe { libc::dlopen(c"libxkbcommon.so.0".as_ptr(), libc::RTLD_NOW | libc::RTLD_LOCAL) };
+            #[cfg(target_os = "akarin")]
+            const LIBXKB: &CStr = c"libxkbcommon.0.dylib";
+            #[cfg(not(target_os = "akarin"))]
+            const LIBXKB: &CStr = c"libxkbcommon.so.0";
+            let handle = unsafe { libc::dlopen(LIBXKB.as_ptr(), libc::RTLD_NOW | libc::RTLD_LOCAL) };
             NonNull::new(handle).map(Library).ok_or_else(|| format!("libxkbcommon.so.0 couldn't be opened ({}): install libxkbcommon, so keys can be read.", dl_error()))
         })
         .as_ref()

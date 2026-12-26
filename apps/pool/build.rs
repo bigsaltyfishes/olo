@@ -48,8 +48,9 @@ fn main() {
     println!("cargo:rerun-if-env-changed=OLO_RELEASE_VERSION");
     let profile = out.ancestors().find(|dir| dir.file_name().is_some_and(|name| name == "build")).and_then(Path::parent).unwrap_or(&out);
     let target = profile.parent().unwrap_or(profile).join("pool-host");
-    let zig = std::env::var_os("OLO_POOL_HOST_SKIP").is_none() && Command::new("zig").arg("version").output().is_ok_and(|o| o.status.success());
-    if !zig && std::env::var_os("OLO_POOL_HOST_SKIP").is_none() {
+    let skip = std::env::var_os("OLO_POOL_HOST_SKIP").is_some() || std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("akarin");
+    let zig = !skip && Command::new("zig").arg("version").output().is_ok_and(|o| o.status.success());
+    if !zig && !skip {
         println!("cargo:warning=zig isn't installed (`dnf install zig`): Token Manager is built without its program for Rex hosts");
     }
     let zig_home = if zig { carried::zig_home(&root, &out) } else { None };

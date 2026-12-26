@@ -87,7 +87,7 @@ fn main() {
     let target = profile.parent().unwrap_or(profile).join("armadad");
     // (`OLO_ARMADAD_SKIP`: built without the daemons, for a build that
     // only checks the app.)
-    let skip = std::env::var_os("OLO_ARMADAD_SKIP").is_some();
+    let skip = std::env::var_os("OLO_ARMADAD_SKIP").is_some() || std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("akarin");
     let zig = !skip && Command::new("zig").arg("version").output().is_ok_and(|o| o.status.success());
     if !zig && !skip {
         println!("cargo:warning=zig isn't installed (`dnf install zig`): Olo Agent Armada is built without its daemon for hosts, and sets a host up with this computer's own");

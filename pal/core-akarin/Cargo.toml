@@ -1,0 +1,23 @@
+[package]
+name = "olo-pal-core-akarin"
+description = "Akarin/Ruruka OS backend for Olo's core PAL (encapsulates libruruka_sysinfo, relibc POSIX/inotify/pidfd/O_PATH/PTY/xattr)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+olo-pal-core-api = { path = "../core-api" }
+libc = "0.2"
+
+[target.'cfg(target_os = "akarin")'.dependencies]
+ruruka_ipc = { package = "ipc", version = "0.1" }
+ipc-abi = "0.1"
+object-sdk = "0.1"
+procmgr-sdk = "0.1"
+multitask-sdk = "0.1"
+devmgr-sdk = "0.1"
+net-sdk = "0.1"
+vfs-sdk = "0.1"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("akarin"))'] }

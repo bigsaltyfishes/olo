@@ -66,7 +66,7 @@ impl super::Context {
                         fd,
                         ..Default::default()
                     },
-                    #[cfg(target_os = "linux")]
+                    #[cfg(any(target_os = "linux", target_os = "akarin"))]
                     crate::ExternalMemorySource::Dma(Some(fd)) => &mut vk::ImportMemoryFdInfoKHR {
                         handle_type,
                         fd,
@@ -776,7 +776,7 @@ fn external_source_handle_type(
         }
         #[cfg(not(target_os = "windows"))]
         crate::ExternalMemorySource::Fd(_) => vk::ExternalMemoryHandleTypeFlags::OPAQUE_FD,
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", target_os = "akarin"))]
         crate::ExternalMemorySource::Dma(_) => vk::ExternalMemoryHandleTypeFlags::DMA_BUF_EXT,
         crate::ExternalMemorySource::HostAllocation(_) => {
             vk::ExternalMemoryHandleTypeFlags::HOST_ALLOCATION_EXT
@@ -829,7 +829,7 @@ fn fetch_external_source(
                     let handle = unsafe { device.get_memory_fd(&info).unwrap() };
                     crate::ExternalMemorySource::Fd(Some(handle))
                 }
-                #[cfg(target_os = "linux")]
+                #[cfg(any(target_os = "linux", target_os = "akarin"))]
                 crate::ExternalMemorySource::Dma(None) => {
                     let info = vk::MemoryGetFdInfoKHR {
                         memory,

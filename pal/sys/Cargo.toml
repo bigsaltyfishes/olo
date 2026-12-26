@@ -13,5 +13,8 @@ olo-pal-sys-stub = { path = "../sys-stub" }
 [target.'cfg(target_os = "linux")'.dependencies]
 olo-pal-sys-linux = { path = "../sys-linux" }
 
+[target.'cfg(target_os = "akarin")'.dependencies]
+olo-pal-sys-akarin = { path = "../sys-akarin" }
+
 [lints.rust]
-unexpected_cfgs = { level = "warn", check-cfg = ['cfg(olo_pal_stub)'] }
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(olo_pal_stub)', 'cfg(target_os, values("akarin"))'] }

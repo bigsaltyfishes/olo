@@ -131,6 +131,11 @@ pub(super) struct ContextInner {
     egl: EglContext,
 }
 
+// SAFETY: `ContextInner` is held behind a `Mutex` in `PlatformContext`, and
+// `lock()` / `Drop for ContextLock` bind and unbind the EGL context on the
+// calling thread for each critical section.
+unsafe impl Send for ContextInner {}
+
 pub struct PlatformContext {
     inner: Mutex<ContextInner>,
 }
@@ -158,7 +163,8 @@ impl super::Context {
             } else if cfg!(any(
                 target_os = "macos",
                 target_os = "ios",
-                target_os = "tvos"
+                target_os = "tvos",
+                target_os = "akarin"
             )) {
                 egl::DynamicInstance::<egl::EGL1_4>::load_required_from_filename("libEGL.dylib")
             } else {
@@ -559,7 +565,11 @@ fn find_x_library() -> Option<libloading::Library> {
     unsafe { libloading::Library::new("libX11.so").ok() }
 }
 fn find_wayland_library() -> Option<libloading::Library> {
-    unsafe { find_library(&["libwayland-egl.so.1", "libwayland-egl.so"]) }
+    #[cfg(target_os = "akarin")]
+    const NAMES: &[&str] = &["libwayland-egl.1.dylib", "libwayland-egl.dylib"];
+    #[cfg(not(target_os = "akarin"))]
+    const NAMES: &[&str] = &["libwayland-egl.so.1", "libwayland-egl.so"];
+    unsafe { find_library(NAMES) }
 }
 
 unsafe extern "system" fn egl_debug_proc(

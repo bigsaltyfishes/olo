@@ -34,7 +34,7 @@ fn main() {
     println!("cargo:rerun-if-env-changed=OLO_DISKBACKUP_HOST_SKIP");
     let profile = out.ancestors().find(|dir| dir.file_name().is_some_and(|name| name == "build")).and_then(Path::parent).unwrap_or(&out);
     let target = profile.parent().unwrap_or(profile).join("diskbackup-host");
-    let skip = std::env::var_os("OLO_DISKBACKUP_HOST_SKIP").is_some();
+    let skip = std::env::var_os("OLO_DISKBACKUP_HOST_SKIP").is_some() || std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("akarin");
     let zig = !skip && Command::new("zig").arg("version").output().is_ok_and(|o| o.status.success());
     if !zig && !skip {
         println!("cargo:warning=zig isn't installed (`dnf install zig`): Olo Rex Client is built without DiskBackup's program for Rex hosts");

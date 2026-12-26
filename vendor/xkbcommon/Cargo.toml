@@ -42,3 +42,6 @@ version = "0.2.0"
 [features]
 default = ["wayland"]
 wayland = ["memmap2"]
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("akarin"))'] }

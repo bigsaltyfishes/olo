@@ -85,7 +85,7 @@ mod asm {
         define(Define::bool("CONFIG_ASM", true));
         define(Define::bool("CONFIG_LOG", true)); // TODO(kkysen) should be configurable
 
-        if vendor == "apple" || (os == "windows" && matches!(arch, Arch::X86(ArchX86::X86_32))) {
+        if vendor == "apple" || os == "akarin" || (os == "windows" && matches!(arch, Arch::X86(ArchX86::X86_32))) {
             define(Define::bool("PREFIX", true));
         }
 
@@ -288,6 +288,9 @@ mod asm {
 
         if use_nasm {
             let mut nasm = nasm_rs::Build::new();
+            if os == "akarin" {
+                nasm.target("x86_64-apple-darwin");
+            }
             nasm.min_version(2, 14, 0);
             nasm.files(asm_file_paths);
             #[cfg(debug_assertions)]

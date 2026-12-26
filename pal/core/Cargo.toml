@@ -12,5 +12,8 @@ olo-pal-core-stub = { path = "../core-stub" }
 [target.'cfg(target_os = "linux")'.dependencies]
 olo-pal-core-linux = { path = "../core-linux" }
 
+[target.'cfg(target_os = "akarin")'.dependencies]
+olo-pal-core-akarin = { path = "../core-akarin" }
+
 [lints.rust]
-unexpected_cfgs = { level = "warn", check-cfg = ['cfg(olo_pal_stub)'] }
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(olo_pal_stub)', 'cfg(target_os, values("akarin"))'] }

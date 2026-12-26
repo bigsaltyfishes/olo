@@ -157,6 +157,8 @@ impl super::CommandEncoder {
         self.pass(super::PassKind::Transfer)
     }
 
+    pub fn init_texture_kept(&mut self, _texture: super::Texture) {}
+
     pub fn acceleration_structure(&mut self, _label: &str) -> super::PassEncoder<()> {
         unimplemented!()
     }
@@ -316,6 +318,15 @@ impl crate::traits::RenderEncoder for super::PassEncoder<'_, super::RenderPipeli
 }
 
 impl super::PassEncoder<'_, super::RenderPipeline> {
+    pub fn clear_rect(&mut self, rect: &crate::ScissorRect) {
+        self.commands.push(super::Command::SetScissor(rect.clone()));
+        self.commands.push(super::Command::ClearColor {
+            draw_buffer: 0,
+            color: crate::TextureColor::TransparentBlack,
+            ty: super::ColorType::Float,
+        });
+    }
+
     pub fn with<'b>(
         &'b mut self,
         pipeline: &'b super::RenderPipeline,

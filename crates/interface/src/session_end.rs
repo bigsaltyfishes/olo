@@ -111,8 +111,8 @@ pub fn session_ended() -> bool {
 }
 
 fn answer(serial: u32, answer: SessionEndAnswer) {
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "akarin"))]
     crate::display::display().post(move |_| crate::platform::session_end_answer(serial, answer));
-    #[cfg(not(target_os = "linux"))]
+    #[cfg(not(any(target_os = "linux", target_os = "akarin")))]
     let _ = (serial, answer);
 }

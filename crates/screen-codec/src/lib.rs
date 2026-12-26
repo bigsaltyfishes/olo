@@ -17,7 +17,7 @@ use std::io::Read as _;
 #[path = "../../../tools/dev/test_dir.rs"]
 mod test_dir;
 
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "akarin"))]
 pub mod history_files;
 pub mod olof;
 pub mod tiles;

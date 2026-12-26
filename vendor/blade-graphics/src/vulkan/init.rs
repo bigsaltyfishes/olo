@@ -382,7 +382,11 @@ impl super::Context {
         #[cfg(target_os = "linux")] direct: Option<&super::direct::Drivers>,
         #[cfg(not(target_os = "linux"))] direct: Option<&()>,
     ) -> Result<Self, NotSupportedError> {
-        let entry = match ash::Entry::load() {
+        #[cfg(target_os = "akarin")]
+        let entry_res = ash::Entry::load_from("libvulkan.dylib");
+        #[cfg(not(target_os = "akarin"))]
+        let entry_res = ash::Entry::load();
+        let entry = match entry_res {
             Ok(entry) => entry,
             Err(err) => {
                 log::error!("Missing Vulkan entry points: {:?}", err);

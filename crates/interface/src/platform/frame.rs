@@ -99,7 +99,7 @@ impl ExternalFrame {
             if bytes <= 0 || end > bytes as u64 || (bitmap && end > i32::MAX as u64) {
                 return Err(invalid());
             }
-            #[cfg(target_os = "linux")]
+            #[cfg(any(target_os = "linux", target_os = "akarin"))]
             if bitmap {
                 // SAFETY: F_GET_SEALS takes no third argument.
                 let seals = unsafe { libc::fcntl(p.fd.as_raw_fd(), libc::F_GET_SEALS) };

@@ -62,7 +62,8 @@ pub mod derive;
             windows,
             target_os = "linux",
             target_os = "android",
-            target_os = "freebsd"
+            target_os = "freebsd",
+            target_os = "akarin"
         )
     ),
     path = "vulkan/mod.rs"
@@ -256,7 +257,7 @@ pub enum ExternalMemorySource {
     #[cfg(not(target_os = "windows"))]
     Fd(Option<i32>),
 
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "akarin"))]
     Dma(Option<i32>),
 
     /// Is a pointer cast to usize, reason being it otherwise can't be used as sync and send, you should manage memory access to this yourself

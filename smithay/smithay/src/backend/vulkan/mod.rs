@@ -91,8 +91,13 @@ mod phd;
 
 pub mod version;
 
-static LIBRARY: LazyLock<Result<Entry, LoadError>> =
-    LazyLock::new(|| unsafe { Entry::load().map_err(|_| LoadError) });
+static LIBRARY: LazyLock<Result<Entry, LoadError>> = LazyLock::new(|| unsafe {
+    #[cfg(target_os = "akarin")]
+    let res = Entry::load_from("libvulkan.dylib");
+    #[cfg(not(target_os = "akarin"))]
+    let res = Entry::load();
+    res.map_err(|_| LoadError)
+});
 
 /// Error loading the Vulkan library
 #[derive(Debug, thiserror::Error)]

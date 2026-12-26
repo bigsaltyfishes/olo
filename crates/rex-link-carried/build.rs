@@ -68,7 +68,7 @@ fn main() {
     // folder out: the helper's own folder is beside the profiles'.)
     let profile = out.ancestors().find(|dir| dir.file_name().is_some_and(|name| name == "build")).and_then(Path::parent).unwrap_or(&out);
     let target = profile.parent().unwrap_or(profile).join("rex-link");
-    let skip = std::env::var_os("OLO_REX_LINK_SKIP").is_some();
+    let skip = std::env::var_os("OLO_REX_LINK_SKIP").is_some() || std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("akarin");
     let zig = !skip && Command::new("zig").arg("version").output().is_ok_and(|o| o.status.success());
     if !zig && !skip {
         println!("cargo:warning=zig isn't installed (`dnf install zig`): Olo's helper for hosts is built without its link over UDP");

@@ -318,9 +318,9 @@ impl OnDisplay {
             Client::Wayland(c) => LinuxClient::linger_for_clipboard(c),
             Client::Headless(_) => crate::app::test_linger(),
         };
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", target_os = "akarin"))]
         let stops_itself = crate::platform::session_end_let_go(!lingers);
-        #[cfg(not(target_os = "linux"))]
+        #[cfg(not(any(target_os = "linux", target_os = "akarin")))]
         let stops_itself = false;
         if !lingers && !stops_itself {
             self.stop();
@@ -464,7 +464,7 @@ impl Display {
                     }));
                     common.callbacks.keyboard_layout_change = Some(Box::new(|| display().tell(DisplayEvent::KeyboardLayoutChanged)));
                     // (Wayland's: macOS has no such request.)
-                    #[cfg(target_os = "linux")]
+                    #[cfg(any(target_os = "linux", target_os = "akarin"))]
                     {
                         common.callbacks.close_group = Some(Box::new(|ids| display().tell(DisplayEvent::CloseAll(ids))));
                         common.callbacks.session_end = Some(Box::new(|event| display().tell(DisplayEvent::SessionEnd(event))));
@@ -472,7 +472,7 @@ impl Display {
                         // whoever listens first.)
                         std::mem::take(&mut common.callbacks.session_end_early)
                     }
-                    #[cfg(not(target_os = "linux"))]
+                    #[cfg(not(any(target_os = "linux", target_os = "akarin")))]
                     Vec::new()
                 });
                 // (The displays there are as it starts, with it: whoever asks
@@ -583,7 +583,7 @@ impl Display {
     /// happens to it as a whole, and it agrees to the session's end.
     pub(crate) fn quit(&self) {
         self.set_events(None);
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", target_os = "akarin"))]
         self.post(|_| crate::platform::session_end_quit());
     }
 

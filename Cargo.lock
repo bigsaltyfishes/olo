@@ -70,6 +70,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "acpi-sdk"
+version = "0.1.0"
+dependencies = [
+ "ipc",
+ "memory-sdk",
+ "object-sdk",
+]
+
+[[package]]
 name = "addr2line"
 version = "0.27.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -829,6 +838,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "audio-sdk"
+version = "0.1.0"
+dependencies = [
+ "ipc",
+ "memory-sdk",
+ "object-sdk",
+ "vfs-sdk",
+]
+
+[[package]]
+name = "auth-sdk"
+version = "0.1.0"
+dependencies = [
+ "ipc",
+]
+
+[[package]]
 name = "autocfg"
 version = "1.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1351,6 +1377,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "block-sdk"
+version = "0.1.0"
+dependencies = [
+ "ipc",
+ "memory-sdk",
+ "object-sdk",
+ "vfs-sdk",
+]
+
+[[package]]
 name = "block2"
 version = "0.6.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1378,6 +1414,16 @@ checksum = "62ce3946557b35e71d1bbe07ec385073ce9eda05043f95de134eb578fcf1a298"
 dependencies = [
  "byteorder",
  "cipher",
+]
+
+[[package]]
+name = "bluetooth-sdk"
+version = "0.1.0"
+dependencies = [
+ "audio-sdk",
+ "ipc",
+ "memory-sdk",
+ "object-sdk",
 ]
 
 [[package]]
@@ -2072,6 +2118,15 @@ dependencies = [
  "serde",
  "termcolor",
  "unicode-width",
+]
+
+[[package]]
+name = "collection"
+version = "0.1.0"
+dependencies = [
+ "hashbrown 0.17.1",
+ "macros",
+ "thiserror 2.0.21",
 ]
 
 [[package]]
@@ -3109,6 +3164,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "916a94e407b54f9034d71dd748234cd1e516ced6284009906ae246f177eafe5a"
 dependencies = [
  "cipher",
+]
+
+[[package]]
+name = "devmgr-sdk"
+version = "0.1.0"
+dependencies = [
+ "block-sdk",
+ "ipc",
+ "memory-sdk",
+ "object-sdk",
+ "vfs-sdk",
 ]
 
 [[package]]
@@ -5485,6 +5551,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "initd-sdk"
+version = "0.1.0"
+dependencies = [
+ "ipc",
+ "resolver-sdk",
+]
+
+[[package]]
 name = "inout"
 version = "0.2.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5581,6 +5655,27 @@ dependencies = [
  "hermit-abi 0.3.9",
  "libc",
  "windows-sys 0.48.0",
+]
+
+[[package]]
+name = "ipc"
+version = "0.1.0"
+dependencies = [
+ "bitflags 2.13.2",
+ "collection",
+ "ipc-abi",
+ "macros",
+ "thiserror 2.0.21",
+ "zerocopy 0.8.63",
+]
+
+[[package]]
+name = "ipc-abi"
+version = "0.1.0"
+dependencies = [
+ "bitflags 2.13.2",
+ "thiserror 2.0.21",
+ "zerocopy 0.8.63",
 ]
 
 [[package]]
@@ -6864,6 +6959,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "logind-sdk"
+version = "0.1.0"
+dependencies = [
+ "ipc",
+]
+
+[[package]]
 name = "loom"
 version = "0.7.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -7020,6 +7122,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "macros"
+version = "0.1.0"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.9",
+]
+
+[[package]]
 name = "malloc_buf"
 version = "0.0.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -7145,6 +7256,13 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "488016bfae457b036d996092f6cb448677611ce4449e970ceaf42695203f218a"
 dependencies = [
  "autocfg",
+]
+
+[[package]]
+name = "memory-sdk"
+version = "0.1.0"
+dependencies = [
+ "ipc",
 ]
 
 [[package]]
@@ -7331,6 +7449,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "multitask-sdk"
+version = "0.1.0"
+dependencies = [
+ "ipc",
+ "memory-sdk",
+ "object-sdk",
+]
+
+[[package]]
 name = "multiversion_no_op"
 version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -7423,6 +7550,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ee6cda3051665f1fb8d9e08fc35c96d5a244fb1be711a03b71118828afc9a873"
 dependencies = [
  "jni-sys 0.3.1",
+]
+
+[[package]]
+name = "net-sdk"
+version = "0.1.0"
+dependencies = [
+ "ipc",
+ "memory-sdk",
+ "object-sdk",
+ "vfs-sdk",
 ]
 
 [[package]]
@@ -7935,6 +8072,13 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "dd229a0361b9d0d4396176e02d65897f487eebeab7caa6d443855ee152ca0b9c"
 dependencies = [
  "memchr",
+]
+
+[[package]]
+name = "object-sdk"
+version = "0.1.0"
+dependencies = [
+ "ipc",
 ]
 
 [[package]]
@@ -9459,9 +9603,26 @@ dependencies = [
 name = "olo-pal-core"
 version = "0.1.0"
 dependencies = [
+ "olo-pal-core-akarin",
  "olo-pal-core-api",
  "olo-pal-core-linux",
  "olo-pal-core-stub",
+]
+
+[[package]]
+name = "olo-pal-core-akarin"
+version = "0.1.0"
+dependencies = [
+ "devmgr-sdk",
+ "ipc",
+ "ipc-abi",
+ "libc",
+ "multitask-sdk",
+ "net-sdk",
+ "object-sdk",
+ "olo-pal-core-api",
+ "procmgr-sdk",
+ "vfs-sdk",
 ]
 
 [[package]]
@@ -9500,9 +9661,30 @@ name = "olo-pal-sys"
 version = "0.1.0"
 dependencies = [
  "olo-pal-core-api",
+ "olo-pal-sys-akarin",
  "olo-pal-sys-api",
  "olo-pal-sys-linux",
  "olo-pal-sys-stub",
+]
+
+[[package]]
+name = "olo-pal-sys-akarin"
+version = "0.1.0"
+dependencies = [
+ "acpi-sdk",
+ "bluetooth-sdk",
+ "initd-sdk",
+ "ipc",
+ "ipc-abi",
+ "libc",
+ "logind-sdk",
+ "net-sdk",
+ "object-sdk",
+ "olo-pal-core-api",
+ "olo-pal-sys-api",
+ "procmgr-sdk",
+ "vfs-sdk",
+ "wlan-sdk",
 ]
 
 [[package]]
@@ -9545,9 +9727,19 @@ name = "olo-pal-ui"
 version = "0.1.0"
 dependencies = [
  "olo-pal-core-api",
+ "olo-pal-ui-akarin",
  "olo-pal-ui-api",
  "olo-pal-ui-linux",
  "olo-pal-ui-stub",
+]
+
+[[package]]
+name = "olo-pal-ui-akarin"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "olo-pal-core-api",
+ "olo-pal-ui-api",
 ]
 
 [[package]]
@@ -12135,6 +12327,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "procmgr-sdk"
+version = "0.1.0"
+dependencies = [
+ "auth-sdk",
+ "block-sdk",
+ "ipc",
+ "memory-sdk",
+ "object-sdk",
+ "vfs-sdk",
+]
+
+[[package]]
 name = "profiling"
 version = "1.0.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -12946,6 +13150,14 @@ dependencies = [
  "wasm-bindgen",
  "wasm-bindgen-futures",
  "web-sys",
+]
+
+[[package]]
+name = "resolver-sdk"
+version = "0.1.0"
+dependencies = [
+ "ipc",
+ "net-sdk",
 ]
 
 [[package]]
@@ -17129,6 +17341,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 
 [[package]]
+name = "vfs-sdk"
+version = "0.1.0"
+dependencies = [
+ "ipc",
+ "memory-sdk",
+ "object-sdk",
+]
+
+[[package]]
 name = "vte"
 version = "0.14.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -18241,6 +18462,16 @@ name = "wit-bindgen"
 version = "0.57.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1ebf944e87a7c253233ad6766e082e3cd714b5d03812acc24c318f549614536e"
+
+[[package]]
+name = "wlan-sdk"
+version = "0.1.0"
+dependencies = [
+ "devmgr-sdk",
+ "ipc",
+ "memory-sdk",
+ "object-sdk",
+]
 
 [[package]]
 name = "wnaf"

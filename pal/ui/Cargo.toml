@@ -13,5 +13,8 @@ olo-pal-ui-stub = { path = "../ui-stub" }
 [target.'cfg(target_os = "linux")'.dependencies]
 olo-pal-ui-linux = { path = "../ui-linux" }
 
+[target.'cfg(target_os = "akarin")'.dependencies]
+olo-pal-ui-akarin = { path = "../ui-akarin" }
+
 [lints.rust]
-unexpected_cfgs = { level = "warn", check-cfg = ['cfg(olo_pal_stub)'] }
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(olo_pal_stub)', 'cfg(target_os, values("akarin"))'] }

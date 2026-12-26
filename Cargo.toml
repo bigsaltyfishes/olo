@@ -139,6 +139,21 @@ xkbcommon = { path = "vendor/xkbcommon" }
 # Let an idle pulseaudio client close quietly when its last handle
 # goes away (vendor/README.md).
 pulseaudio = { path = "vendor/pulseaudio" }
+# Akarin/Ruruka OOIPC SDK crates (overridden automatically by cargo-akarin
+# --sdk /usr/sdk via sdk-manifest.toml on Akarin hosts and cross builds).
+ipc = { path = "sdk/ipc" }
+ipc-abi = { path = "sdk/ipc-abi" }
+object-sdk = { path = "sdk/object-sdk" }
+procmgr-sdk = { path = "sdk/procmgr-sdk" }
+multitask-sdk = { path = "sdk/multitask-sdk" }
+devmgr-sdk = { path = "sdk/devmgr-sdk" }
+net-sdk = { path = "sdk/net-sdk" }
+vfs-sdk = { path = "sdk/vfs-sdk" }
+acpi-sdk = { path = "sdk/acpi-sdk" }
+initd-sdk = { path = "sdk/initd-sdk" }
+bluetooth-sdk = { path = "sdk/bluetooth-sdk" }
+wlan-sdk = { path = "sdk/wlan-sdk" }
+logind-sdk = { path = "sdk/logind-sdk" }
 
 [profile.release]
 debug = "line-tables-only"

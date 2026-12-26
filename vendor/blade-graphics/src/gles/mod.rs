@@ -41,6 +41,13 @@ pub struct Context {
     device_information: crate::DeviceInformation,
 }
 
+impl Context {
+    /// Host-pointer zero-copy buffer import is Vulkan-only; GLES falls back to staging.
+    pub fn import_host_buffer(&self, _name: &str, _ptr: *const u8, _size: u64) -> Option<Buffer> {
+        None
+    }
+}
+
 pub struct Surface {
     platform: platform::PlatformSurface,
     renderbuf: glow::Renderbuffer,
@@ -433,6 +440,11 @@ pub struct PipelineContext<'a> {
 pub struct SyncPoint {
     fence: glow::Fence,
 }
+
+// SAFETY: `glow::Fence` (`GLsync`) is only accessed while holding `PlatformContext`'s
+// `Mutex` lock with the EGL context bound on the calling thread.
+unsafe impl Send for SyncPoint {}
+unsafe impl Sync for SyncPoint {}
 //TODO: destructor
 
 struct ExecutionContext {

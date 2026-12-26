@@ -8,7 +8,9 @@
 
 #[cfg(all(target_os = "linux", not(olo_pal_stub)))]
 use olo_pal_core_linux as backend;
-#[cfg(not(all(target_os = "linux", not(olo_pal_stub))))]
+#[cfg(all(target_os = "akarin", not(olo_pal_stub)))]
+use olo_pal_core_akarin as backend;
+#[cfg(not(all(any(target_os = "linux", target_os = "akarin"), not(olo_pal_stub))))]
 use olo_pal_core_stub as backend;
 
 pub use olo_pal_core_api::{PalError, PalResult};

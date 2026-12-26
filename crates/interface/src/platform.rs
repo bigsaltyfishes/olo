@@ -1,7 +1,7 @@
 mod blade;
 mod keyboard;
 mod keystroke;
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "akarin"))]
 mod linux;
 #[cfg(target_os = "macos")]
 mod macos;
@@ -36,11 +36,11 @@ pub use keyboard::*;
 pub use keystroke::*;
 
 pub(crate) use blade::*;
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "akarin"))]
 pub(crate) use linux::*;
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "akarin"))]
 pub use linux::{ImeInput, keyboard_layout};
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "akarin"))]
 pub(crate) use linux::{lock_session_on_display, unlock_session_on_display};
 #[cfg(target_os = "macos")]
 pub use macos::ImeInput;
@@ -73,7 +73,7 @@ pub fn set_natural_swiping(on: bool) {
     NATURAL_SWIPING.store(on, std::sync::atomic::Ordering::Relaxed);
 }
 
-#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
+#[cfg_attr(not(any(target_os = "linux", target_os = "akarin")), allow(dead_code))]
 pub(crate) fn natural_swiping() -> bool {
     NATURAL_SWIPING.load(std::sync::atomic::Ordering::Relaxed)
 }

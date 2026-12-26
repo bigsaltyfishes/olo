@@ -816,7 +816,7 @@ impl BladeRenderer {
             && !self.gpu.wait_for(&last_sp, MAX_FRAME_TIME_MS)
         {
             log::error!("GPU hung");
-            #[cfg(target_os = "linux")]
+            #[cfg(any(target_os = "linux", target_os = "akarin"))]
             if self.gpu.device_information().driver_name == "radv" {
                 log::error!("there's a known bug with amdgpu/radv, try setting ZED_PATH_SAMPLE_COUNT=0 as a workaround");
                 log::error!("if that helps you're running into https://github.com/zed-industries/zed/issues/26143");
@@ -904,7 +904,7 @@ impl BladeRenderer {
     /// Like `update_drawable_size` but skips the check that the size has changed. This is useful in
     /// cases like restoring a window from minimization where the size is the same but the
     /// renderer's swap chain needs to be recreated.
-    #[cfg_attr(any(target_os = "macos", target_os = "linux", target_os = "freebsd"), allow(dead_code))]
+    #[cfg_attr(any(target_os = "macos", target_os = "linux", target_os = "freebsd", target_os = "akarin"), allow(dead_code))]
     pub fn update_drawable_size_even_if_unchanged(&mut self, size: Size<DevicePixels>) {
         self.update_drawable_size_impl(size, true);
     }

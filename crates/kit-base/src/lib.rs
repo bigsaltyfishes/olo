@@ -17,9 +17,9 @@ mod test_dir;
 
 pub mod airplay;
 pub mod app_names;
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "akarin"))]
 pub mod clipboard;
-#[cfg(not(target_os = "linux"))]
+#[cfg(not(any(target_os = "linux", target_os = "akarin")))]
 #[path = "clipboard_nonlinux.rs"]
 pub mod clipboard;
 mod clipboard_files;
@@ -35,9 +35,9 @@ pub mod masonry;
 pub mod metrics;
 pub mod moving;
 pub mod names;
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "akarin"))]
 pub mod notify;
-#[cfg(not(target_os = "linux"))]
+#[cfg(not(any(target_os = "linux", target_os = "akarin")))]
 #[path = "notify_nonlinux.rs"]
 pub mod notify;
 pub mod numbers;

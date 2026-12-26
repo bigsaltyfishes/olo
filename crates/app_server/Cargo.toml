@@ -62,8 +62,7 @@ emojis = "0.9"
 olo-emoji = { path = "../emoji" }
 unicode-segmentation = "1.13"
 olo-images.workspace = true
-# Smithay's libinput, with the newer options (three-finger drag, plugins).
-input = { version = "0.10", optional = true, features = ["libinput_1_30"] }
+# Smithay's libinput (1.30 on Linux; 1.27+ baseline on Akarin/other targets).
 fast_image_resize = "5"
 # Olo's own Wayland protocol: workspace capture (crates/capture/protocols).
 wayland-scanner = "0.31"
@@ -72,6 +71,12 @@ wayland-scanner = "0.31"
 workspace = true
 # backend_libei: remote control (remote.rs).
 features = ["desktop", "wayland_frontend", "backend_libei"]
+
+[target.'cfg(target_os = "linux")'.dependencies]
+input = { version = "0.10", optional = true, features = ["libinput_1_30"] }
+
+[target.'cfg(not(target_os = "linux"))'.dependencies]
+input = { version = "0.10", optional = true, features = ["libinput_1_27"] }
 
 [features]
 default = ["egl", "winit", "udev"]

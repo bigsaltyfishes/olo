@@ -1,5 +1,7 @@
 /target
 /platform/linux/target
+/sdk
+/patches
 /.direnv/
 # Built here by tools/setup.sh where Git LFS has none for the machine
 # (vendor/ghostty-vt/lib's are LFS's): `git add -f` to ship one.

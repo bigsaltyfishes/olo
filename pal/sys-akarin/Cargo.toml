@@ -1,0 +1,27 @@
+[package]
+name = "olo-pal-sys-akarin"
+description = "Akarin/Ruruka OS backend for Olo's OS desktop services PAL (libruruka_sysinfo, libaudio_ruruka, OpenPAM, VT ioctls)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+olo-pal-core-api = { path = "../core-api" }
+olo-pal-sys-api = { path = "../sys-api" }
+libc = "0.2"
+
+[target.'cfg(target_os = "akarin")'.dependencies]
+ruruka_ipc = { package = "ipc", version = "0.1" }
+ipc-abi = "0.1"
+object-sdk = "0.1"
+procmgr-sdk = "0.1"
+acpi-sdk = "0.1"
+initd-sdk = "0.1"
+bluetooth-sdk = "0.1"
+wlan-sdk = "0.1"
+net-sdk = "0.1"
+vfs-sdk = "0.1"
+logind-sdk = "0.1"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("akarin"))'] }

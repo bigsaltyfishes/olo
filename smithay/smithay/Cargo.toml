@@ -121,3 +121,6 @@ test_all_features = ["default", "use_system_lib", "renderer_glow", "renderer_tes
 [profile.release-with-debug]
 inherits = "release"
 debug = true
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("akarin"))'] }

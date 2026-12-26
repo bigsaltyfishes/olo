@@ -476,7 +476,8 @@ fn opener() -> std::process::ExitCode {
 use olo_token_pool::replacement::{ACCOUNT_DESKTOP, Program};
 
 #[used]
-#[unsafe(link_section = ".olo.accounts")]
+#[cfg_attr(target_os = "linux", unsafe(link_section = ".olo.accounts"))]
+#[cfg_attr(not(target_os = "linux"), unsafe(link_section = "__DATA,__olo_accounts"))]
 static ACCOUNTS: [u8; ACCOUNT_DESKTOP.len()] = *ACCOUNT_DESKTOP;
 
 fn main() -> std::process::ExitCode {

@@ -40,7 +40,7 @@ pub struct FontFamilyId(pub usize);
 
 pub(crate) const SUBPIXEL_VARIANTS_X: u8 = 4;
 
-pub(crate) const SUBPIXEL_VARIANTS_Y: u8 = if cfg!(target_os = "windows") || cfg!(target_os = "linux") { 1 } else { SUBPIXEL_VARIANTS_X };
+pub(crate) const SUBPIXEL_VARIANTS_Y: u8 = if cfg!(target_os = "windows") || cfg!(target_os = "linux") || cfg!(target_os = "akarin") { 1 } else { SUBPIXEL_VARIANTS_X };
 
 /// The text rendering subsystem.
 pub struct TextSystem {
@@ -102,7 +102,7 @@ impl TextSystem {
 
     /// Olo: a text system of its own, outside any app (a document set on
     /// pages in a test; a tool), with Olo's faces and the system's.
-    #[cfg(any(target_os = "linux", target_os = "freebsd"))]
+    #[cfg(any(target_os = "linux", target_os = "freebsd", target_os = "akarin"))]
     pub fn standalone() -> Arc<TextSystem> {
         Arc::new(TextSystem::new(Arc::new(crate::OloTextSystem::new())))
     }

@@ -26,7 +26,7 @@ memchr = "2"
 spellbook = "0.3"
 unicode-segmentation = "1.13"
 
-[target.'cfg(target_os = "linux")'.dependencies]
+[target.'cfg(any(target_os = "linux", target_os = "akarin"))'.dependencies]
 zbus = { version = "5.19", default-features = false, features = ["blocking-api", "async-io"] }
 wayland-client = "0.31"
 wayland-protocols = { version = "0.32", features = ["client", "staging"] }
@@ -35,5 +35,8 @@ wayland-protocols = { version = "0.32", features = ["client", "staging"] }
 olo-boot-gpu.workspace = true
 tempfile = "3"
 
-[target.'cfg(target_os = "linux")'.dev-dependencies]
+[target.'cfg(any(target_os = "linux", target_os = "akarin"))'.dev-dependencies]
 zbus = { version = "5.19", default-features = false, features = ["bus-impl"] }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("akarin"))'] }

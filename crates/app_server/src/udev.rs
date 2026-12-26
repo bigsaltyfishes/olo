@@ -324,12 +324,15 @@ impl UdevData {
         let context = Libinput::new_with_udev(crate::contacts::Interface::new(self.session.clone(), self.pads_opened.clone()));
         let touchpad = self.input_settings.as_ref().map(|s| s.touchpad.clone()).unwrap_or_default();
         self.touch_filter = crate::touch_filter::install(&touchpad);
-        if self.touch_filter.is_some() {
-            context.plugin_system_append_path(&crate::touch_filter::dir().to_string_lossy());
-        }
-        context.plugin_system_append_default_paths();
-        if let Err(e) = context.plugin_system_load_plugins(smithay::reexports::input::PluginSystemFlags::empty()) {
-            warn!(%e, "libinput plugins not loaded");
+        #[cfg(target_os = "linux")]
+        {
+            if self.touch_filter.is_some() {
+                context.plugin_system_append_path(&crate::touch_filter::dir().to_string_lossy());
+            }
+            context.plugin_system_append_default_paths();
+            if let Err(e) = context.plugin_system_load_plugins(smithay::reexports::input::PluginSystemFlags::empty()) {
+                warn!(%e, "libinput plugins not loaded");
+            }
         }
         let mut seat_context = context.clone();
         if seat_context.udev_assign_seat(&self.seat()).is_err() {
@@ -1203,7 +1206,9 @@ struct Ctm {
 /// (Momentum and scrolling distance are app_server's own: `momentum.rs`,
 /// `scroll.rs`; palm and hover filtering is `touch_filter`.)
 pub(crate) fn configure_pointer(device: &mut smithay::reexports::input::Device, settings: &olo_protocol::Settings) {
-    use smithay::reexports::input::{AccelProfile, ClickMethod, ClickfingerButtonMap, DragLockState, ScrollMethod, SendEventsMode, TapButtonMap, ThreeFingerDragState};
+    #[cfg(target_os = "linux")]
+    use smithay::reexports::input::ThreeFingerDragState;
+    use smithay::reexports::input::{AccelProfile, ClickMethod, ClickfingerButtonMap, DragLockState, ScrollMethod, SendEventsMode, TapButtonMap};
     let t = &settings.touchpad;
     let touchpad = device.config_tap_finger_count() > 0;
     let lrm = |map: &str| map != "lmr";
@@ -1216,6 +1221,7 @@ pub(crate) fn configure_pointer(device: &mut smithay::reexports::input::Device, 
             "sticky" => DragLockState::EnabledSticky,
             _ => DragLockState::Disabled,
         });
+        #[cfg(target_os = "linux")]
         if device.config_3fg_drag_get_finger_count() >= 3 {
             let _ = device.config_3fg_drag_set_enabled(match t.three_finger_drag {
                 3 => ThreeFingerDragState::EnabledThreeFinger,

@@ -540,11 +540,11 @@ impl WindowCx<'_> {
                 before,
                 after,
                 text,
-                #[cfg(target_os = "linux")]
+                #[cfg(any(target_os = "linux", target_os = "akarin"))]
                 context,
             } => {
                 // Focus or the caret can change while the edit waits for the looper.
-                #[cfg(target_os = "linux")]
+                #[cfg(any(target_os = "linux", target_os = "akarin"))]
                 if !self.core.ime_surrounding.as_ref().is_some_and(|c| context.as_ptr() == std::sync::Arc::as_ptr(c)) {
                     return;
                 }
